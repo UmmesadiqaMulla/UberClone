@@ -1,0 +1,501 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+@import 'leaflet/dist/leaflet.css';
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* ========================================
+   MIDNIGHT AURORA THEME — DARK MODE (Default)
+   ======================================== */
+:root {
+  --bg-primary: #0B0D17;
+  --bg-secondary: #111827;
+  --bg-card: rgba(17, 24, 39, 0.75);
+  --bg-card-hover: rgba(17, 24, 39, 0.9);
+  --border-color: rgba(139, 92, 246, 0.12);
+  --border-hover: rgba(139, 92, 246, 0.25);
+  --accent-color: #10b981;
+  --accent-secondary: #14b8a6;
+  --accent-glow: rgba(16, 185, 129, 0.25);
+  --accent-danger: #ef4444;
+  --accent-warning: #f59e0b;
+  --aurora-purple: rgba(139, 92, 246, 0.08);
+  --aurora-teal: rgba(20, 184, 166, 0.06);
+  --aurora-glow-1: rgba(139, 92, 246, 0.15);
+  --aurora-glow-2: rgba(20, 184, 166, 0.12);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-heading: #f8fafc;
+  --input-bg: rgba(0, 0, 0, 0.3);
+  --input-focus-bg: rgba(0, 0, 0, 0.5);
+  --shadow-color: rgba(0, 0, 0, 0.4);
+  --shadow-heavy: rgba(0, 0, 0, 0.6);
+  --card-glass-bg: rgba(255, 255, 255, 0.02);
+  --card-glass-hover: rgba(255, 255, 255, 0.04);
+  --card-glass-border: rgba(255, 255, 255, 0.05);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.1);
+  --scrollbar-hover: rgba(255, 255, 255, 0.2);
+  --map-filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+  --map-bg: #111827;
+  --dropdown-bg: #111827;
+  --select-option-bg: #111827;
+  --disabled-bg: #3f3f46;
+  --disabled-text: #a1a1aa;
+  --toggle-track-bg: rgba(139, 92, 246, 0.15);
+  --toggle-thumb-bg: #0B0D17;
+  --badge-secondary-bg: rgba(255, 255, 255, 0.1);
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Outfit', sans-serif;
+}
+
+/* ========================================
+   MIDNIGHT AURORA THEME — LIGHT MODE
+   ======================================== */
+[data-theme="light"] {
+  --bg-primary: #f8f9fc;
+  --bg-secondary: #eef1f8;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --bg-card-hover: rgba(255, 255, 255, 0.95);
+  --border-color: rgba(139, 92, 246, 0.12);
+  --border-hover: rgba(139, 92, 246, 0.22);
+  --accent-color: #059669;
+  --accent-secondary: #0d9488;
+  --accent-glow: rgba(5, 150, 105, 0.2);
+  --accent-danger: #dc2626;
+  --accent-warning: #d97706;
+  --aurora-purple: rgba(139, 92, 246, 0.05);
+  --aurora-teal: rgba(20, 184, 166, 0.04);
+  --aurora-glow-1: rgba(139, 92, 246, 0.1);
+  --aurora-glow-2: rgba(20, 184, 166, 0.08);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --text-heading: #1e293b;
+  --input-bg: rgba(241, 245, 249, 0.8);
+  --input-focus-bg: rgba(255, 255, 255, 1);
+  --shadow-color: rgba(139, 92, 246, 0.08);
+  --shadow-heavy: rgba(139, 92, 246, 0.12);
+  --card-glass-bg: rgba(255, 255, 255, 0.5);
+  --card-glass-hover: rgba(255, 255, 255, 0.7);
+  --card-glass-border: rgba(139, 92, 246, 0.08);
+  --scrollbar-thumb: rgba(139, 92, 246, 0.15);
+  --scrollbar-hover: rgba(139, 92, 246, 0.25);
+  --map-filter: none;
+  --map-bg: #eef1f8;
+  --dropdown-bg: #ffffff;
+  --select-option-bg: #ffffff;
+  --disabled-bg: #e2e8f0;
+  --disabled-text: #94a3b8;
+  --toggle-track-bg: rgba(139, 92, 246, 0.1);
+  --toggle-thumb-bg: #ffffff;
+  --badge-secondary-bg: rgba(139, 92, 246, 0.08);
+}
+
+/* ========================================
+   BASE STYLES
+   ======================================== */
+* {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 10% 0%, var(--aurora-glow-1) 0px, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 90% 100%, var(--aurora-glow-2) 0px, transparent 50%),
+    radial-gradient(ellipse 40% 60% at 50% 50%, var(--aurora-purple) 0px, transparent 70%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-heading);
+}
+
+/* ========================================
+   GLASSMORPHISM PANELS
+   ======================================== */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow:
+    0 8px 32px 0 var(--shadow-color),
+    inset 0 0 0 1px rgba(139, 92, 246, 0.04);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-panel:hover {
+  border-color: var(--border-hover);
+  box-shadow:
+    0 12px 40px 0 var(--shadow-heavy),
+    inset 0 0 0 1px rgba(139, 92, 246, 0.08);
+}
+
+.glass-card {
+  background: var(--card-glass-bg);
+  border: 1px solid var(--card-glass-border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  transition: all 0.2s ease;
+}
+
+.glass-card:hover {
+  background: var(--card-glass-hover);
+  border-color: var(--border-color);
+}
+
+/* ========================================
+   AURORA GLOW EFFECT (Behind Auth Cards)
+   ======================================== */
+.aurora-glow {
+  position: relative;
+}
+
+.aurora-glow::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 18px;
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.3) 0%,
+    rgba(20, 184, 166, 0.2) 50%,
+    rgba(139, 92, 246, 0.3) 100%
+  );
+  background-size: 200% 200%;
+  animation: aurora-shift 6s ease-in-out infinite;
+  z-index: -1;
+  filter: blur(15px);
+  opacity: 0.6;
+}
+
+@keyframes aurora-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ========================================
+   INPUTS AND FORMS
+   ======================================== */
+.custom-input {
+  background: var(--input-bg) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.custom-input:focus {
+  background: var(--input-focus-bg) !important;
+  border-color: var(--accent-color) !important;
+  box-shadow: 0 0 0 4px var(--accent-glow) !important;
+  outline: none;
+}
+
+.custom-input::placeholder {
+  color: var(--text-muted) !important;
+}
+
+/* ========================================
+   PREMIUM BUTTONS
+   ======================================== */
+.btn-premium {
+  background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-secondary) 100%);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-display);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 14px 0 var(--accent-glow);
+}
+
+.btn-premium:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px 0 var(--accent-glow);
+  filter: brightness(1.1);
+  color: #fff;
+}
+
+.btn-premium:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-premium:disabled {
+  background: var(--disabled-bg);
+  box-shadow: none;
+  cursor: not-allowed;
+  color: var(--disabled-text);
+}
+
+.btn-premium-danger {
+  background: linear-gradient(135deg, var(--accent-danger) 0%, #b91c1c 100%);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-display);
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px 0 rgba(239, 68, 68, 0.25);
+}
+
+.btn-premium-danger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px 0 rgba(239, 68, 68, 0.4);
+  color: #fff;
+}
+
+.btn-premium-secondary {
+  background: var(--badge-secondary-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-display);
+  transition: all 0.2s ease;
+}
+
+.btn-premium-secondary:hover {
+  background: var(--card-glass-hover);
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+/* ========================================
+   THEME TOGGLE
+   ======================================== */
+.theme-toggle-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+  margin: 0 0.5rem;
+}
+
+.theme-toggle-btn:focus {
+  outline: none;
+}
+
+.theme-toggle-track {
+  position: relative;
+  width: 56px;
+  height: 28px;
+  background: var(--toggle-track-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle-track:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 0 12px var(--aurora-glow-1);
+}
+
+.theme-toggle-icon {
+  font-size: 12px;
+  z-index: 1;
+  transition: opacity 0.3s ease;
+  line-height: 1;
+}
+
+.theme-toggle-thumb {
+  position: absolute;
+  top: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--toggle-thumb-bg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 2;
+}
+
+.theme-toggle-thumb.is-dark {
+  left: calc(100% - 24px);
+}
+
+.theme-toggle-thumb.is-light {
+  left: 2px;
+}
+
+/* ========================================
+   MAP STYLES
+   ======================================== */
+.map-container-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 20px var(--shadow-color);
+}
+
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  background-color: var(--map-bg) !important;
+}
+
+.leaflet-tile-container img {
+  filter: var(--map-filter);
+}
+
+/* ========================================
+   ONLINE PULSE (Driver status)
+   ======================================== */
+.online-pulse {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  background: var(--accent-color);
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 8px;
+}
+
+.online-pulse::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid var(--accent-color);
+  animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.8; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+/* ========================================
+   SCROLLBARS
+   ======================================== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover);
+}
+
+/* ========================================
+   LIST GROUP & MISC OVERRIDES
+   ======================================== */
+.list-group-item-dark {
+  background-color: var(--card-glass-bg) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+  transition: all 0.2s ease;
+}
+
+.list-group-item-dark:hover {
+  background-color: var(--card-glass-hover) !important;
+}
+
+/* ========================================
+   BOOTSTRAP OVERRIDES FOR THEME AWARENESS
+   ======================================== */
+.text-light {
+  color: var(--text-primary) !important;
+}
+
+.text-secondary {
+  color: var(--text-secondary) !important;
+}
+
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+.border-secondary {
+  border-color: var(--border-color) !important;
+}
+
+.bg-transparent {
+  background: transparent !important;
+}
+
+/* Navbar override */
+.navbar {
+  background: var(--bg-card) !important;
+  backdrop-filter: blur(20px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.2) !important;
+}
+
+/* Alert overrides for light mode */
+[data-theme="light"] .alert {
+  color: var(--text-primary);
+}
+
+[data-theme="light"] .bg-danger.bg-opacity-25 {
+  background-color: rgba(220, 38, 38, 0.1) !important;
+  color: #991b1b !important;
+}
+
+[data-theme="light"] .bg-success.bg-opacity-10,
+[data-theme="light"] .bg-primary.bg-opacity-10,
+[data-theme="light"] .bg-info.bg-opacity-25,
+[data-theme="light"] .bg-success.bg-opacity-25 {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="light"] .badge.bg-secondary {
+  background-color: var(--badge-secondary-bg) !important;
+  color: var(--text-secondary) !important;
+}
+
+[data-theme="light"] .form-check-input.bg-dark {
+  background-color: var(--input-bg) !important;
+}
+
+[data-theme="light"] select.custom-input option {
+  background: var(--select-option-bg);
+  color: var(--text-primary);
+}
+
+/* Card background fix for light mode auth pages */
+[data-theme="light"] .card.glass-panel {
+  background: var(--bg-card);
+}
+
+/* Ensure btn text stays white */
+.btn-premium, .btn-premium-danger {
+  color: #fff !important;
+}

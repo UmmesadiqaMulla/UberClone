@@ -1,0 +1,15 @@
+{
+  "name": "uber-clone-workspace",
+  "version": "1.0.0",
+  "description": "Root workspace to launch Rider React App, Driver React App, and Node Express Backend concurrently.",
+  "scripts": {
+    "install-all": "npm install --prefix backend && npm install --prefix rider-app && npm install --prefix driver-app",
+    "backend": "npm start --prefix backend",
+    "rider": "npm run dev --prefix rider-app",
+    "driver": "npm run dev --prefix driver-app",
+    "dev": "concurrently \"npm run backend\" \"npm run rider\" \"npm run driver\""
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
